@@ -1,0 +1,14 @@
+{
+  "name": "Princess Anshi Girls' School",
+  "short_name": "PAGS",
+  "description": "A proposed future girls' school vision for 2040.",
+  "start_url": "/PAGS/",
+  "scope": "/PAGS/",
+  "display": "standalone",
+  "background_color": "#fff8f1",
+  "theme_color": "#142b4d",
+  "icons": [
+    { "src": "/PAGS/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/PAGS/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
