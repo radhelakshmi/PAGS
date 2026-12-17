@@ -154,7 +154,7 @@ function App(){
   },[])
   const dateText=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now)
   const timeText=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now)
-  const target=new Date('2040-01-01T00:00:00+05:30')
+  const target=new Date('2040-05-11T00:00:00+05:30')
   const remaining=Math.max(0,target.getTime()-now.getTime())
   const days=Math.floor(remaining/86400000)
   const years=Math.floor(days/365.2425)
