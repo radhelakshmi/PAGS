@@ -1,15 +1,21 @@
-# Princess Anshi Girls' School — Premium Edition 3.0
+# Princess Anshi Girls' School — Royal Institutional Vision Edition
 
-A responsive concept website for a proposed future school. The website clearly presents 2040 as an aspirational target, not a confirmed opening date or an operating institution.
+A responsive, future-facing concept website for a proposed girls' school with an aspirational Vision 2040. It does not claim that the institution is currently established, approved, affiliated, staffed or open for admissions.
 
-## Features
-- Responsive navigation and premium navy, blush-pink, ivory and antique-gold visual system.
-- Original school emblem and hero poster displayed from `public/images/`.
-- Live India date and digital clock (Asia/Kolkata).
-- Live countdown to 1 January 2040, labelled as an aspirational vision target.
-- Illustrated school-life gallery using fictional student characters (not real student photographs).
-- Separate cards for the school's dream, values, academics, campus concept and timeline.
-- Founder declaration and future contact placeholder.
+## Included experience
+- Royal Navy, Blush Pink, Ivory and Antique Gold design system.
+- Original school emblem and hero poster from `public/images/`.
+- Responsive navigation, India date/time and Vision 2040 countdown.
+- Story, values, academic journey, school-life illustrations and founder declaration.
+- Interactive three-floor campus explorer:
+  - Ground: reception, assembly / multipurpose hall, Pre-Nursery, Nursery, LKG, UKG, administration and first-aid concept.
+  - First: Classes I–III, library, art, music and activity rooms.
+  - Second: Classes IV–V, computer lab, indoor sports and specialist learning rooms.
+- Every-floor essentials: girls' washrooms, safe drinking water, handwashing, accessibility and emergency-route planning.
+- Girls' safety and well-being principles, including female faculty preference, child protection, visitor controls, health, hygiene, transport and emergency preparedness.
+- Future Queens and parents welcome section.
+- Public total page-view counter powered by CounterAPI.com. The counter is third-party hosted and counts recorded page views according to its service rules; it is not a verified count of unique people.
+- SEO metadata, Open Graph preview, favicon assets, JSON-LD, robots.txt and sitemap.xml.
 
 ## Run locally
 Requires Node.js 20 or newer.
@@ -20,38 +26,15 @@ npm run dev
 ```
 
 ## Build
-
 ```bash
 npm run build
 ```
 
 ## GitHub Pages
-This project is configured for the repository name `PAGS` using `base: '/PAGS/'` in `vite.config.js`. Keep this value if the repository remains `PAGS`.
+The Vite base path is `/PAGS/`. Keep this value while the repository remains `radhelakshmi/PAGS`. In repository Settings → Pages, select **GitHub Actions**.
 
-The included workflow at `.github/workflows/deploy.yml` installs dependencies, builds the Vite project and deploys `dist` to GitHub Pages. In repository Settings → Pages, set the source to **GitHub Actions**.
+## Important planning note
+All campus floors, rooms, staffing arrangements and safety systems are proposals for future planning. Actual construction and operation require professional architectural, structural, fire, sanitation, accessibility and education-sector review, required permissions, suitable staffing and compliance with applicable rules. The website must be updated as plans become confirmed.
 
-## Image files
-- `public/images/school-logo.png`
-- `public/images/hero-poster.png`
-- `public/images/school-life-illustrations.png`
-
-The gallery uses four crops from the generated illustration collage.
-
-## Important note
-This is a future-facing concept website only. It does not claim that the school has been established, approved, affiliated, or opened for admissions. Any actual school project will require appropriate feasibility work, professional planning and applicable permissions.
-
-
-## Search, sharing and brand identity
-- Search metadata includes a descriptive page title, summary, canonical URL and index/follow directives.
-- Open Graph and Twitter metadata use the original `hero-poster.png` for rich link previews.
-- Browser, Android and Apple touch icons are generated from the original `school-logo.png`.
-- JSON-LD structured data identifies the website and publisher while clearly describing the project as a proposed future-school vision.
-- `public/robots.txt` and `public/sitemap.xml` are included for crawler discovery.
-
-## Publishing note
-The canonical URL and absolute sharing/sitemap URLs are configured for:
-`https://radhelakshmi.github.io/PAGS/`
-
-If the GitHub account or repository name differs, update those URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml`, and update `base` in `vite.config.js` to match the repository path.
-
-Search engines decide when to recrawl and display favicons; changes may take time and cannot be guaranteed immediately. Social platforms may cache an older link preview.
+## Visitor counter
+The public counter uses CounterAPI.com's embed service with the namespace `radhelakshmi.github.io` and the shared key `pags-total-visitors`. The counter depends on that third-party service and may not load if the service is unavailable or changes its embed behavior. It counts page views, not necessarily unique visitors.
