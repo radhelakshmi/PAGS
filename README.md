@@ -1,31 +1,41 @@
-# Princess Anshi Girls' School — Website
+# Princess Anshi Girls' School — Premium Edition 2.0
 
-Responsive React + Vite website for a proposed future school and founder's vision.
+A responsive concept website for a proposed future school. The website clearly presents 2040 as an aspirational target, not a confirmed opening date or an operating institution.
+
+## Features
+- Responsive navigation and premium navy, blush-pink, ivory and antique-gold visual system.
+- Original school emblem and hero poster displayed from `public/images/`.
+- Live India date and digital clock (Asia/Kolkata).
+- Live countdown to 1 January 2040, labelled as an aspirational vision target.
+- Illustrated school-life gallery using fictional student characters (not real student photographs).
+- Separate cards for the school's dream, values, academics, campus concept and timeline.
+- Founder declaration and future contact placeholder.
 
 ## Run locally
-Requires Node.js 18+.
+Requires Node.js 20 or newer.
+
 ```bash
 npm install
 npm run dev
 ```
 
 ## Build
+
 ```bash
 npm run build
-npm run preview
 ```
 
 ## GitHub Pages
-1. Open `vite.config.js`.
-2. Change `base: '/'` to `base: '/YOUR-REPOSITORY-NAME/'`.
-3. In GitHub, open Settings → Pages → Build and deployment → Source: GitHub Actions.
-4. Add the workflow in `.github/workflows/deploy.yml` (already included).
-5. Push the project files to the repository's main branch.
+This project is configured for the repository name `PAGS` using `base: '/PAGS/'` in `vite.config.js`. Keep this value if the repository remains `PAGS`.
 
-## Edit content
-- `src/App.jsx`: all text and page sections.
-- `src/styles.css`: colours and layout.
-- The top rectangular hero poster and school emblem are created with HTML/CSS/SVG icons in React; no campus photographs or extra image bundles are required.
+The included workflow at `.github/workflows/deploy.yml` installs dependencies, builds the Vite project and deploys `dist` to GitHub Pages. In repository Settings → Pages, set the source to **GitHub Actions**.
 
-## Important status
-This is a concept website for a proposed institution. The year 2040 is an aspirational target, not a confirmed opening date. Anshika's role as the founder's hoped-for future daughter, the school's First Princess, first student and hoped-for opening-ceremony guest is described as a personal future vision, not a confirmed event. The site does not claim the school is established, approved, operating or accepting admissions.
+## Image files
+- `public/images/school-logo.png`
+- `public/images/hero-poster.png`
+- `public/images/school-life-illustrations.png`
+
+The gallery uses four crops from the generated illustration collage.
+
+## Important note
+This is a future-facing concept website only. It does not claim that the school has been established, approved, affiliated, or opened for admissions. Any actual school project will require appropriate feasibility work, professional planning and applicable permissions.
