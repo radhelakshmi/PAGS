@@ -2,13 +2,15 @@ import React, { useEffect, useState } from 'react'
 import {
   Menu, X, ArrowRight, BookOpen, Heart, ShieldCheck, Star, Crown,
   GraduationCap, Sparkles, Users, Leaf, Palette, Dumbbell, Quote,
-  School, Compass, Target, Lightbulb, HandHeart, Clock, CalendarDays, Timer, Image as ImageIcon
+  School, Compass, Target, Lightbulb, HandHeart, Clock, CalendarDays, Timer, Image as ImageIcon,
+  Building2, Droplets, Monitor, FlaskConical, Utensils, Accessibility,
+  HeartPulse, UserCheck, Bus, Siren, ClipboardCheck, LockKeyhole, Music, Trees
 } from 'lucide-react'
 
 const nav = [
   ['Home','#home'], ['Our Story','#dream'], ['About School','#about'],
   ['Anshi & The Name','#anshi'], ['School Life','#gallery'], ['Academics','#academics'],
-  ['Campus','#campus'], ['Our Vision','#vision'], ['Declaration','#declaration']
+  ['Campus','#campus'], ['Girls’ Safety','#safety'], ['Our Vision','#vision'], ['Declaration','#declaration']
 ]
 
 function Logo({small=false}) {
@@ -19,11 +21,77 @@ function Logo({small=false}) {
   />
 }
 
+
+const campusFloors = [
+  {
+    id: 'ground',
+    number: 'GROUND FLOOR',
+    title: 'Welcome & Early Learning',
+    subtitle: 'A warm, secure beginning for the youngest learners.',
+    icon: Building2,
+    groups: [
+      ['Welcome & administration', 'Main reception and visitor waiting', 'Principal / administration office', 'Controlled entry and visitor verification'],
+      ['Early-years classrooms', 'Pre-Nursery', 'Nursery', 'LKG', 'UKG'],
+      ['Shared learning & care', 'Assembly and multipurpose hall', 'Story, play and discovery zone', 'First-aid / health room', 'Parent meeting space']
+    ]
+  },
+  {
+    id: 'first',
+    number: 'FIRST FLOOR',
+    title: 'Foundation Learning',
+    subtitle: 'Curiosity, reading and creativity for Classes I to III.',
+    icon: BookOpen,
+    groups: [
+      ['Primary classrooms', 'Class I', 'Class II', 'Class III'],
+      ['Learning zones', 'Children’s library and reading corner', 'Art & craft studio', 'Music and storytelling room', 'Project and activity room'],
+      ['Student support', 'Teacher planning space', 'Small-group learning area', 'Quiet reading and reflection corner']
+    ]
+  },
+  {
+    id: 'second',
+    number: 'SECOND FLOOR',
+    title: 'Discovery & Digital Learning',
+    subtitle: 'More opportunities to explore, create and collaborate.',
+    icon: Monitor,
+    groups: [
+      ['Primary classrooms', 'Class IV', 'Class V'],
+      ['Specialist learning', 'Computer and digital-literacy lab', 'Science and mathematics activity room', 'Indoor sports and movement hall', 'Creative workshop / multipurpose room'],
+      ['Student support', 'Teacher / staff workspace', 'Group project and presentation area', 'Equipment and learning-resource storage']
+    ]
+  }
+]
+
+const safetyPrinciples = [
+  [UserCheck, 'Female Faculty & Support', 'A strong preference for qualified female teachers and student-facing support staff, with suitable training and clear responsibilities.'],
+  [LockKeyhole, 'Secure Entry & Visitors', 'A controlled entry process, visitor register, identity checks and authorised collection procedures.'],
+  [ShieldCheck, 'Child Protection', 'A written safeguarding policy, respectful conduct standards, anti-bullying process and a trusted way for children to seek help.'],
+  [HeartPulse, 'Health, Hygiene & Care', 'First-aid readiness, clean age-appropriate washrooms, handwashing points, safe drinking water and a planned health-support room.'],
+  [Siren, 'Emergency Preparedness', 'Professionally planned fire protection, visible evacuation routes, regular drills and clear emergency responsibilities.'],
+  [Bus, 'Safe Arrival & Departure', 'Verified transport arrangements, authorised pickup lists and supervised arrival and dispersal.'],
+  [Accessibility, 'Inclusive & Accessible Design', 'Ramps, accessible circulation, suitable washroom planning and thoughtful support for different learning needs.'],
+  [ClipboardCheck, 'Privacy & Responsible Supervision', 'Appropriate supervision in shared spaces, careful handling of student information and no cameras in private spaces.']
+]
+
 function App(){
   const [open,setOpen]=useState(false)
   const [now,setNow]=useState(() => new Date())
+  const [activeFloor,setActiveFloor]=useState('ground')
+  const visitorCounterRef = React.useRef(null)
   const close=()=>setOpen(false)
   useEffect(()=>{ const timer=setInterval(()=>setNow(new Date()),1000); return ()=>clearInterval(timer) },[])
+  useEffect(()=>{
+    // CounterAPI.com provides a persistent page-view counter for static websites.
+    // The namespace is the published GitHub Pages host; the key is shared site-wide.
+    const node = visitorCounterRef.current
+    if (!node || document.querySelector('script[data-pags-counter]')) return
+    node.setAttribute('key','pags-total-visitors')
+    const script = document.createElement('script')
+    script.src = 'https://counterapi.com/c.js?ns=radhelakshmi.github.io'
+    script.async = true
+    script.dataset.pagsCounter = 'true'
+    document.body.appendChild(script)
+    return () => { /* Keep the shared counter script loaded for the page lifetime. */ }
+  },[])
   const dateText=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now)
   const timeText=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now)
   const target=new Date('2040-01-01T00:00:00+05:30')
@@ -135,12 +203,65 @@ function App(){
         </div>
       </section>
 
-      <section className="section campus" id="campus">
-        <div className="section-head"><span className="eyebrow">A PLACE TO LEARN AND PLAY</span><h2>Campus <em>Concept</em></h2><p>The campus layout is a preliminary dream concept, subject to land, architectural, accessibility and safety requirements.</p></div>
-        <div className="campus-list">
-          <div><span>GROUND FLOOR</span><h3>Welcome & Junior Learning</h3><p>Proposed reception, administration and early-years classrooms.</p></div>
-          <div><span>FIRST FLOOR</span><h3>Movement & Activities</h3><p>Proposed indoor sports and multipurpose activity area.</p></div>
-          <div><span>SECOND FLOOR</span><h3>Primary Learning & Creativity</h3><p>Proposed classrooms, reading corner and creative learning spaces.</p></div>
+      <section className="section campus campus-experience" id="campus">
+        <div className="section-head">
+          <span className="eyebrow">A CAMPUS DESIGNED FOR EVERY QUEEN</span>
+          <h2>The Princess <em>School Experience</em></h2>
+          <p>A proposed three-floor campus concept, planned around age-appropriate learning, wellbeing, accessibility and safe movement. Final room allocation will depend on professional architectural design, site conditions and required approvals.</p>
+        </div>
+        <div className="floor-tabs" role="tablist" aria-label="Explore proposed school floors">
+          {campusFloors.map((floor) => {
+            const FloorIcon = floor.icon
+            return <button key={floor.id} type="button" role="tab" aria-selected={activeFloor===floor.id} className={activeFloor===floor.id?'floor-tab active':'floor-tab'} onClick={()=>setActiveFloor(floor.id)}>
+              <FloorIcon size={18}/><span>{floor.number}</span>
+            </button>
+          })}
+        </div>
+        {campusFloors.filter(floor=>floor.id===activeFloor).map((floor)=>{
+          const FloorIcon = floor.icon
+          return <div className="floor-feature" key={floor.id} role="tabpanel">
+            <div className="floor-feature-head">
+              <span className="floor-icon"><FloorIcon size={28}/></span>
+              <div><span className="eyebrow">{floor.number}</span><h3>{floor.title}</h3><p>{floor.subtitle}</p></div>
+            </div>
+            <div className="floor-groups">
+              {floor.groups.map(([heading,...items])=><article className="floor-group" key={heading}>
+                <h4>{heading}</h4>
+                <ul>{items.map(item=><li key={item}><span className="check-dot">✓</span>{item}</li>)}</ul>
+              </article>)}
+            </div>
+          </div>
+        })}
+        <div className="every-floor-card">
+          <div><Droplets/><h3>Every Floor, Everyday Essentials</h3><p>These provisions are intended on all three floors, with age-appropriate and accessible design.</p></div>
+          <div className="essential-chips"><span>Girls’ washrooms</span><span>Safe drinking water</span><span>Handwashing stations</span><span>Accessible circulation</span><span>Clear emergency routes</span><span>Supervised common areas</span></div>
+        </div>
+        <div className="campus-extra-grid">
+          <article><Utensils/><h3>Dining & Nutrition</h3><p>A hygienic dining arrangement and thoughtful food-safety and nutrition planning.</p></article>
+          <article><Trees/><h3>Outdoor Play & Green Space</h3><p>A safe play area, shaded seating and opportunities to learn from nature.</p></article>
+          <article><Accessibility/><h3>Inclusive Access</h3><p>Ramps, suitable circulation, accessible facilities and an inclusive campus approach.</p></article>
+          <article><Dumbbell/><h3>Sports & Movement</h3><p>Age-appropriate indoor and outdoor activities, movement and games.</p></article>
+        </div>
+        <p className="disclaimer">All floors and facilities shown are planning concepts, not existing campus facilities. Construction, occupancy, fire, sanitation, accessibility and education-related requirements must be reviewed by qualified professionals and relevant authorities before any school operates.</p>
+      </section>
+
+      <section className="section safety-section" id="safety">
+        <div className="section-head">
+          <span className="eyebrow">CARE MUST BE BUILT INTO THE DESIGN</span>
+          <h2>Girls’ Safety <em>& Well-being</em></h2>
+          <p>A school should feel welcoming because its safety systems, people and daily practices are thoughtfully planned — not because of promises alone.</p>
+        </div>
+        <div className="safety-grid">
+          {safetyPrinciples.map(([Icon,title,description])=><article key={title}>
+            <span className="safety-icon"><Icon size={22}/></span>
+            <h3>{title}</h3><p>{description}</p>
+          </article>)}
+        </div>
+        <div className="staff-commitment">
+          <div className="staff-symbol"><Users size={27}/></div>
+          <div><span className="eyebrow">PEOPLE WHO CARE</span><h3>Qualified Teachers. Responsible Staff. A Respectful Culture.</h3>
+            <p>The proposed staffing vision places emphasis on qualified female teachers and trained female support staff in student-facing roles, alongside appropriate specialist, administrative and facilities personnel. Recruitment, background checks, training and staff-to-child arrangements will follow applicable rules and professional advice.</p>
+          </div>
         </div>
       </section>
 
@@ -166,6 +287,24 @@ function App(){
           <p>The name carries a personal story. Anshika, my hoped-for future daughter, is the inspiration behind the name Princess Anshi. I imagine her as the First Princess of this dream and hope she may one day inaugurate the school. But the purpose of the institution will always be larger than one name: to offer opportunity, respect and a brighter learning journey to every girl who enters its doors.</p>
           <p>This is a dream I wish to work towards with responsibility — step by step, and only when the time, resources and permissions are right.</p>
           <div className="founder-sign"><b>THE FOUNDER</b><span>Princess Anshi Girls' School</span><small>“Where Every Little Girl Shines”</small></div>
+        </div>
+      </section>
+
+      <section className="section future-queens" id="future-queens">
+        <div className="future-queens-card">
+          <span className="future-crown"><Crown size={25}/></span>
+          <span className="eyebrow">A THOUGHT FOR OUR FUTURE FAMILIES</span>
+          <h2>To Our Future Queens <em>& Their Parents</em></h2>
+          <p className="future-queens-lead">A beautiful dream is waiting to welcome you.</p>
+          <p>To the girls who may one day learn, lead and shine here, and to the families who will guide them: this vision is being shaped with your hopes in mind. We look forward to a future where every child is encouraged to ask questions, discover her strengths and grow with confidence.</p>
+          <p className="future-queens-signoff">Until that day, let the dream grow with every heart that believes in it.</p>
+          <div className="visitor-counter-card">
+            <span className="visitor-counter-icon"><Users size={23}/></span>
+            <span className="visitor-counter-label">OUR JOURNEY, VISITED BY</span>
+            <div className="counterapi visitor-counter-number" ref={visitorCounterRef} aria-label="Total website visitors">Loading…</div>
+            <span className="visitor-counter-caption">TOTAL WEBSITE VISITS RECORDED</span>
+          </div>
+          <small className="counter-note">Visitor total is supplied by an external counter service and may take a moment to load. Repeat visits may be counted according to that service’s rules.</small>
         </div>
       </section>
 
