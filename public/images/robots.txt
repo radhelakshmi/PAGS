@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://radhelakshmi.github.io/PAGS/sitemap.xml
