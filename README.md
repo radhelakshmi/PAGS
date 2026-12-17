@@ -1,4 +1,4 @@
-# Princess Anshi Girls' School — Premium Edition 2.0
+# Princess Anshi Girls' School — Premium Edition 3.0
 
 A responsive concept website for a proposed future school. The website clearly presents 2040 as an aspirational target, not a confirmed opening date or an operating institution.
 
@@ -39,3 +39,19 @@ The gallery uses four crops from the generated illustration collage.
 
 ## Important note
 This is a future-facing concept website only. It does not claim that the school has been established, approved, affiliated, or opened for admissions. Any actual school project will require appropriate feasibility work, professional planning and applicable permissions.
+
+
+## Search, sharing and brand identity
+- Search metadata includes a descriptive page title, summary, canonical URL and index/follow directives.
+- Open Graph and Twitter metadata use the original `hero-poster.png` for rich link previews.
+- Browser, Android and Apple touch icons are generated from the original `school-logo.png`.
+- JSON-LD structured data identifies the website and publisher while clearly describing the project as a proposed future-school vision.
+- `public/robots.txt` and `public/sitemap.xml` are included for crawler discovery.
+
+## Publishing note
+The canonical URL and absolute sharing/sitemap URLs are configured for:
+`https://radhelakshmi.github.io/PAGS/`
+
+If the GitHub account or repository name differs, update those URLs in `index.html`, `public/robots.txt` and `public/sitemap.xml`, and update `base` in `vite.config.js` to match the repository path.
+
+Search engines decide when to recrawl and display favicons; changes may take time and cannot be guaranteed immediately. Social platforms may cache an older link preview.
