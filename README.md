@@ -38,3 +38,12 @@ All campus floors, rooms, staffing arrangements and safety systems are proposals
 
 ## Visitor counter
 The public counter uses CounterAPI.com's embed service with the namespace `radhelakshmi.github.io` and the shared key `pags-total-visitors`. The counter depends on that third-party service and may not load if the service is unavailable or changes its embed behavior. It counts page views, not necessarily unique visitors.
+
+
+## Supabase visitor counter
+
+The homepage visitor counter uses the existing Supabase project's `pags_record_visit` and
+`pags_get_total_visits` RPC functions. It records one visit per browser tab session using
+`sessionStorage`; this is a session-based visit estimate, not a verified count of unique people.
+Only the Supabase publishable key is used in the browser. Never place a `service_role` or secret
+key in this public repository.
