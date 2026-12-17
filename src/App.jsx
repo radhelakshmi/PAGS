@@ -7,6 +7,9 @@ import {
   HeartPulse, UserCheck, Bus, Siren, ClipboardCheck, LockKeyhole, Music, Trees
 } from 'lucide-react'
 
+// Shared in-flight request prevents duplicate increments during React StrictMode mounting.
+let pagsVisitRequestPromise = null
+
 const nav = [
   ['Home','#home'], ['Our Story','#dream'], ['About School','#about'],
   ['Anshi & The Name','#anshi'], ['School Life','#gallery'], ['Academics','#academics'],
@@ -76,21 +79,78 @@ function App(){
   const [open,setOpen]=useState(false)
   const [now,setNow]=useState(() => new Date())
   const [activeFloor,setActiveFloor]=useState('ground')
-  const visitorCounterRef = React.useRef(null)
+  const [visitorCount, setVisitorCount] = useState(null)
+  const [visitorCountError, setVisitorCountError] = useState(false)
   const close=()=>setOpen(false)
   useEffect(()=>{ const timer=setInterval(()=>setNow(new Date()),1000); return ()=>clearInterval(timer) },[])
   useEffect(()=>{
-    // CounterAPI.com provides a persistent page-view counter for static websites.
-    // The namespace is the published GitHub Pages host; the key is shared site-wide.
-    const node = visitorCounterRef.current
-    if (!node || document.querySelector('script[data-pags-counter]')) return
-    node.setAttribute('key','pags-total-visitors')
-    const script = document.createElement('script')
-    script.src = 'https://counterapi.com/c.js?ns=radhelakshmi.github.io'
-    script.async = true
-    script.dataset.pagsCounter = 'true'
-    document.body.appendChild(script)
-    return () => { /* Keep the shared counter script loaded for the page lifetime. */ }
+    let cancelled = false
+    const projectUrl = 'https://brlptuyehzdrduslnzeg.supabase.co'
+    const publishableKey = 'sb_publishable_qzyAVRpJJ69mHw9Y3PQ30w_LsIgWgg2'
+    const headers = {
+      apikey: publishableKey,
+      Authorization: `Bearer ${publishableKey}`,
+      'Content-Type': 'application/json'
+    }
+
+    const getCount = async () => {
+      const response = await fetch(`${projectUrl}/rest/v1/rpc/pags_get_total_visits`, {
+        method: 'POST',
+        headers,
+        body: '{}'
+      })
+      if (!response.ok) throw new Error(`Visitor count request failed (${response.status})`)
+      return Number(await response.json())
+    }
+
+    const recordVisit = async () => {
+      const response = await fetch(`${projectUrl}/rest/v1/rpc/pags_record_visit`, {
+        method: 'POST',
+        headers,
+        body: '{}'
+      })
+      if (!response.ok) throw new Error(`Visitor visit request failed (${response.status})`)
+      return Number(await response.json())
+    }
+
+    const loadVisitorCount = async () => {
+      try {
+        let alreadyCounted = false
+        try {
+          alreadyCounted = sessionStorage.getItem('pags_visit_counted_v1') === 'yes'
+        } catch (_) {
+          // If browser storage is unavailable, count this page session normally.
+        }
+
+        let count
+        if (alreadyCounted) {
+          count = await getCount()
+        } else {
+          if (!pagsVisitRequestPromise) {
+            pagsVisitRequestPromise = recordVisit().finally(() => {
+              pagsVisitRequestPromise = null
+            })
+          }
+          count = await pagsVisitRequestPromise
+          try {
+            sessionStorage.setItem('pags_visit_counted_v1', 'yes')
+          } catch (_) {
+            // The counter still works when session storage is blocked.
+          }
+        }
+
+        if (!cancelled && Number.isFinite(count)) {
+          setVisitorCount(count.toLocaleString('en-IN'))
+          setVisitorCountError(false)
+        }
+      } catch (error) {
+        console.error('PAGS visitor counter:', error)
+        if (!cancelled) setVisitorCountError(true)
+      }
+    }
+
+    loadVisitorCount()
+    return () => { cancelled = true }
   },[])
   const dateText=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now)
   const timeText=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now)
@@ -301,10 +361,12 @@ function App(){
           <div className="visitor-counter-card">
             <span className="visitor-counter-icon"><Users size={23}/></span>
             <span className="visitor-counter-label">OUR JOURNEY, VISITED BY</span>
-            <div className="counterapi visitor-counter-number" ref={visitorCounterRef} aria-label="Total website visitors">Loading…</div>
+            <div className="visitor-counter-number" aria-live="polite" aria-label="Total website visits">
+              {visitorCount === null ? (visitorCountError ? 'Unavailable' : 'Loading…') : visitorCount}
+            </div>
             <span className="visitor-counter-caption">TOTAL WEBSITE VISITS RECORDED</span>
           </div>
-          <small className="counter-note">Visitor total is supplied by an external counter service and may take a moment to load. Repeat visits may be counted according to that service’s rules.</small>
+          <small className="counter-note">Counts one visit per browser tab session. Opening a new session may be counted as another visit; this is not a verified count of individual people.</small>
         </div>
       </section>
 
