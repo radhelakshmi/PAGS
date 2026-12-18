@@ -195,7 +195,7 @@ function App(){
       <section className="live-dashboard" aria-label="Live school vision dashboard">
         <div className="live-card date-card"><div className="live-icon"><CalendarDays/></div><span className="live-label">TODAY IN INDIA</span><strong>{dateText}</strong><small>Live local date · Asia/Kolkata</small></div>
         <div className="live-card clock-card"><div className="live-icon"><Clock/></div><span className="live-label">LIVE DIGITAL CLOCK</span><strong>{timeText}</strong><small>Indian Standard Time</small></div>
-        <div className="live-card countdown-card"><div className="live-icon"><Timer/></div><span className="live-label">VISION COUNTDOWN · 1 JANUARY 2040</span><strong>{years} years · {remDays} days</strong><small>{String(hours).padStart(2,'0')}h : {String(minutes).padStart(2,'0')}m : {String(seconds).padStart(2,'0')}s remaining · aspirational target</small></div>
+        <div className="live-card countdown-card"><div className="live-icon"><Timer/></div><span className="live-label">VISION COUNTDOWN · 11 MAY 2040</span><strong>{years} years · {remDays} days</strong><small>{String(hours).padStart(2,'0')}h : {String(minutes).padStart(2,'0')}m : {String(seconds).padStart(2,'0')}s remaining · aspirational target</small></div>
       </section>
 
       <section className="school-title">
