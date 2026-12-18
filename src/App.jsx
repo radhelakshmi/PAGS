@@ -10,11 +10,9 @@ import {
 // Shared in-flight request prevents duplicate increments during React StrictMode mounting.
 let pagsVisitRequestPromise = null
 
-const nav = [
-  ['Home','#home'], ['Our Story','#dream'], ['About School','#about'],
-  ['Anshi & The Name','#anshi'], ['School Life','#gallery'], ['Academics','#academics'],
-  ['Campus','#campus'], ['Girls’ Safety','#safety'], ['Our Vision','#vision'], ['Declaration','#declaration']
-]
+const primaryNav = [['Home','#home'], ['Our Story','#dream'], ['About School','#about'], ['Academics','#academics'], ['Campus','#campus']]
+const moreNav = [['Our Inspirations','#anshi'], ['School Life','#gallery'], ['Girls’ Safety','#safety'], ['Our Vision','#vision'], ["Founder's Declaration",'#declaration']]
+const nav = [...primaryNav, ...moreNav]
 
 function Logo({small=false}) {
   return <img
@@ -77,11 +75,12 @@ const safetyPrinciples = [
 
 function App(){
   const [open,setOpen]=useState(false)
+  const [moreOpen,setMoreOpen]=useState(false)
   const [now,setNow]=useState(() => new Date())
   const [activeFloor,setActiveFloor]=useState('ground')
   const [visitorCount, setVisitorCount] = useState(null)
   const [visitorCountError, setVisitorCountError] = useState(false)
-  const close=()=>setOpen(false)
+  const close=()=>{setOpen(false);setMoreOpen(false)}
   useEffect(()=>{ const timer=setInterval(()=>setNow(new Date()),1000); return ()=>clearInterval(timer) },[])
   useEffect(()=>{
     let cancelled = false
@@ -163,25 +162,19 @@ function App(){
   const minutes=Math.floor((remaining%3600000)/60000)
   const seconds=Math.floor((remaining%60000)/1000)
   return <>
-    <div className="topline premium-topline"><span className="topline-motto"><Crown size={14}/> <i/> WHERE EVERY LITTLE GIRL SHINES</span><span className="topline-meta"><Clock size={12}/> {timeText} IST <b>·</b> PROPOSED INSTITUTION <b>·</b> VISION 2040 <a href="#vision">Explore the Vision <ArrowRight size={12}/></a></span></div>
+    <div className="topline premium-topline"><span className="topline-motto">WHERE EVERY LITTLE GIRL SHINES</span><span className="topline-meta">PROPOSED INSTITUTION <b>·</b> VISION 2040</span></div>
     <header className="header premium-header">
-      <a href="#home" className="brand" onClick={close}><Logo small/><span><b>PRINCESS ANSHI</b><strong>GIRLS' SCHOOL</strong><small>EDUCATE · EMPOWER · INSPIRE</small></span></a>
-      <button className="menu" onClick={()=>setOpen(!open)} aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open}>{open?<X/>:<Menu/>}</button>
-      <nav className={open?'nav nav-open':'nav'} aria-label="Main navigation">{nav.map(([t,h])=><a href={h} key={t} onClick={close}>{t}</a>)}</nav>
-      <a className="header-vision" href="#vision"><Crown size={14}/> Vision 2040</a>
+      <a href="#home" className="brand" onClick={close}><Logo small/><span><b>PRINCESS ANSHI</b><strong>GIRLS' SCHOOL</strong></span></a>
+      <button className="menu" onClick={()=>setOpen(!open)} aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="primary-navigation">{open?<X/>:<Menu/>}</button>
+      <nav id="primary-navigation" className={open?'nav nav-open':'nav'} aria-label="Main navigation">
+        {primaryNav.map(([t,h])=><a href={h} key={t} onClick={close}>{t}</a>)}
+        <div className="more-wrap"><button className="more-trigger" type="button" aria-expanded={moreOpen} aria-controls="more-navigation" onClick={()=>setMoreOpen(v=>!v)}>More <span aria-hidden="true">⌄</span></button><div id="more-navigation" className={moreOpen?'more-menu more-menu-open':'more-menu'}>{moreNav.map(([t,h])=><a href={h} key={t} onClick={close}>{t}</a>)}</div></div>
+      </nav>
+      <a className="header-vision" href="#vision" onClick={close}>Vision 2040 <ArrowRight size={13}/></a>
     </header>
-
     <main>
-      <section className="hero" id="home" aria-labelledby="page-title">
-        <h1 id="page-title" className="visually-hidden">Princess Anshi Girls' School — Where Every Little Girl Shines</h1>
-        <div className="poster-image-frame">
-          <img
-            className="hero-poster-image"
-            src={`${import.meta.env.BASE_URL}images/hero-poster.png`}
-            alt="Princess Anshi Girls' School — A Dream for 2040"
-          />
-        </div>
-        <div className="hero-caption"><span>THE DREAM HAS A NAME</span><i/><span>THE FUTURE HAS A PURPOSE</span></div>
+      <section className="hero hero-redesign" id="home" aria-labelledby="page-title">
+        <div className="hero-inner"><div className="hero-copy"><span className="eyebrow">A PROPOSED SCHOOL FOR THE FUTURE</span><h1 id="page-title">PRINCESS ANSHI <em>GIRLS' SCHOOL</em></h1><p className="hero-tagline">WHERE EVERY LITTLE GIRL SHINES</p><p className="hero-intro">A dream inspired by love, shaped by responsibility, and imagined for every girl who deserves the freedom to learn, grow and shine.</p><div className="hero-actions"><a className="btn-primary" href="#vision">Explore Our Vision <ArrowRight size={16}/></a><a className="btn-secondary" href="#dream">The Story Behind the Dream</a></div><span className="hero-note">PRE-PRIMARY TO CLASS V <i/> GIRLS-ONLY LEARNING ENVIRONMENT</span></div><div className="hero-visual"><img src={`${import.meta.env.BASE_URL}images/hero-poster.png`} alt="Illustrative vision artwork for Princess Anshi Girls' School"/><div className="hero-visual-caption"><Crown size={16}/> ONE DREAM. A FUTURE FOR EVERY GIRL.</div></div></div>
       </section>
 
       <section className="promise-strip" aria-label="Our educational promise">
@@ -205,35 +198,13 @@ function App(){
         <p className="intro">A future school imagined with love, responsibility and a belief in the unlimited potential of every girl.</p>
       </section>
 
-      <section className="section dream" id="dream">
-        <div className="section-head"><span className="eyebrow">THE STORY BEHIND THE IDEA</span><h2>A dream that began<br/><em>with a name.</em></h2></div>
-        <div className="dream-text">
-          <p className="lead">Some dreams begin with a plan. Some begin with a feeling. This school began with the thought of a future daughter — and the wish to create something meaningful in her name.</p>
-          <p>Princess Anshi Girls' School is imagined as more than an educational building. It is a founder's long-term dream: to create a place where girls are welcomed with dignity, taught with patience, protected with care and encouraged to discover what they can become.</p>
-          <p>The name <strong>Princess Anshi</strong> is inspired by the founder's dream of a future daughter, Anshika. The name represents affection, hope and a promise to build an institution whose purpose reaches beyond one family and serves many children.</p>
-        </div>
-      </section>
+      <section className="section dream" id="dream"><div className="section-head"><span className="eyebrow">THE STORY BEHIND THE IDEA</span><h2>Two inspirations.<br/><em>One wider purpose.</em></h2></div><div className="dream-text"><p className="lead">Every meaningful institution begins somewhere. This one begins with affection, two cherished inspirations, and a hope that one day can become something useful for many families.</p><p>Princess Anshi Girls' School is imagined as more than a building or a name. It is a long-term commitment to creating a place where girls are welcomed with dignity, taught with patience, protected through responsible systems and encouraged to discover their abilities.</p><p>The name <strong>Princess Anshi</strong> is inspired by Anshika, the founder's hoped-for future daughter. Little Pranshi is another cherished inspiration in this journey.</p><p>Their place in the story is personal; the school's purpose, however, is inclusive — to help every girl feel that her dreams matter. The idea is to turn a personal beginning into a wider educational purpose built around equal opportunity, safety and meaningful learning.</p></div></section>
 
-      <section className="anshi-section" id="anshi">
-        <div className="anshi-card">
-          <div className="anshi-emblem"><Logo/></div>
-          <div className="anshi-copy">
-            <span className="eyebrow light">THE HEART OF THE NAME</span>
-            <h2>Anshika — The First Princess<br/><em>of a Dream</em></h2>
-            <p>In the founder's vision, Anshika — his future daughter — will hold a special place in the story of this school. She is imagined as its <strong>First Princess</strong>: the child whose name inspired the dream and gave it a personal meaning.</p>
-            <p>The founder hopes that, when the school is ready and the moment arrives, Anshika will be invited to inaugurate the institution and take part in its opening ceremony. It is an aspiration for the future, not a present-day event or confirmed commitment.</p>
-            <p>She is also envisioned as the school's first student — a symbolic beginning to a journey intended for many girls. The deeper purpose is not to place one child above others, but to honour the inspiration behind the dream while giving every student equal dignity and opportunity.</p>
-          </div>
-        </div>
-      </section>
+      <section className="inspirations-section" id="anshi"><div className="section-head"><span className="eyebrow">THE PERSONAL INSPIRATIONS</span><h2>TWO LITTLE NAMES. <em>ONE MEANINGFUL DREAM.</em></h2><p>Some inspirations are deeply personal. They remind us why a dream matters — and whom it should ultimately serve.</p></div><div className="inspiration-grid"><article className="inspiration-card anshika-card"><span className="inspiration-kicker">THE FIRST PRINCESS</span><h3>ANSHIKA <em>THE FIRST PRINCESS</em></h3><p>Anshika is the personal inspiration behind the name Princess Anshi. In the founder's heart, she represents the beginning of this dream — a reminder of the future he hopes to build with love, responsibility and purpose.</p><p>He imagines the day when she may stand at the beginning of this journey and, if life and circumstances allow, be part of the school's opening ceremony.</p></article><article className="inspiration-card pranshi-card"><span className="inspiration-kicker">ANOTHER CHERISHED INSPIRATION</span><h3>PRANSHI <em>ANOTHER LITTLE INSPIRATION</em></h3><p>Little Pranshi is another cherished inspiration in this journey. Though she is very young today, the founder hopes that, as she grows, she will understand the meaning of this beginning and feel that she has a place in its story.</p><p>He would be happy to welcome her presence at future milestones, including the opening celebration, if the time is right and she wishes to be part of it.</p></article></div><p className="inspiration-closing">Their names are part of the inspiration. The opportunity, respect and care this school hopes to offer will belong equally to every child.</p></section>
 
       <section className="section about" id="about">
         <div className="section-head"><span className="eyebrow">WHO WE HOPE TO BECOME</span><h2>About <em>Our School</em></h2><p>A proposed girls' school for the early years of learning, planned with a child-first philosophy.</p></div>
-        <div className="about-grid">
-          <article><BookOpen/><h3>Our Purpose</h3><p>To make quality foundational education accessible, joyful and meaningful for young girls.</p></article>
-          <article><Heart/><h3>Our Philosophy</h3><p>Every child deserves kindness, patience, respect and encouragement — not fear or comparison.</p></article>
-          <article><ShieldCheck/><h3>Our Commitment</h3><p>To plan for a safe, inclusive and supportive environment, with child protection at its centre.</p></article>
-        </div>
+        <div className="about-grid"><article><BookOpen/><h3>Proposed Institution</h3><p>A girls-only school envisioned for Pre-Primary through Class V, subject to future planning and applicable approvals.</p></article><article><Heart/><h3>Child-Centred Learning</h3><p>Age-appropriate learning shaped by curiosity, patience, play, creativity and individual development.</p></article><article><ShieldCheck/><h3>Safety & Respect</h3><p>A respectful environment planned around child protection, wellbeing, privacy and responsible supervision.</p></article><article><Palette/><h3>Whole-Child Growth</h3><p>Opportunities to develop academic foundations, confidence, communication and creativity.</p></article><article><Users/><h3>Equal Opportunity</h3><p>Every girl should be valued, heard and encouraged to participate and learn without discrimination.</p></article><article><Star/><h3>Personal Development</h3><p>Support for independence, kindness, responsibility and the confidence to discover individual strengths.</p></article></div>
       </section>
 
       <section className="section gallery" id="gallery">
@@ -256,12 +227,7 @@ function App(){
         <p className="disclaimer">Final curriculum, board affiliation, staffing and operating arrangements will be decided through formal planning and applicable approvals.</p>
       </section>
 
-      <section className="section values" id="vision">
-        <div className="section-head"><span className="eyebrow">WHAT WILL GUIDE US</span><h2>Our Values & <em>Vision</em></h2><p>We hope to nurture capable learners and thoughtful human beings.</p></div>
-        <div className="values-grid">
-          {[[BookOpen,'Knowledge','A strong foundation and a love of learning.'],[Heart,'Kindness','Empathy, care and compassion.'],[ShieldCheck,'Safety','A protective and respectful environment.'],[Star,'Confidence','The courage to express ideas and ask questions.'],[Users,'Equality','Every student valued without discrimination.'],[Crown,'Leadership','Responsibility, initiative and service.']].map(([I,t,d])=><article key={t}><I/><h3>{t}</h3><p>{d}</p></article>)}
-        </div>
-      </section>
+      <section className="section values" id="vision"><div className="section-head"><span className="eyebrow">WHAT WILL GUIDE US</span><h2>Our Vision, Mission & <em>Values</em></h2></div><div className="vision-mission-grid"><article className="vision-statement"><span className="eyebrow">OUR VISION</span><p>To build a nurturing educational environment where every girl is encouraged to discover her abilities, develop confidence, think independently and grow into a responsible human being.</p></article><article className="mission-statement"><span className="eyebrow">OUR MISSION</span><p>To provide meaningful early education through kindness, curiosity, discipline, creativity, safety and equal opportunity — helping every little girl learn with confidence and shine in her own way.</p></article></div><div className="values-grid">{[[ShieldCheck,'Safety and Dignity','A protective, respectful environment where every child is treated with care.'],[Heart,'Kindness and Respect','Empathy, patience and respect in every relationship.'],[Lightbulb,'Curiosity and Creativity','Space to ask questions, imagine, explore and make.'],[Star,'Confidence and Independence','The courage to express ideas and discover personal strengths.'],[Users,'Equal Opportunity','Every girl valued and encouraged to participate and grow.'],[Target,'Responsibility and Integrity','Thoughtful choices, honesty and accountability.']].map(([I,t,d])=><article key={t}><I/><h3>{t}</h3><p>{d}</p></article>)}</div></section>
 
       <section className="section campus campus-experience" id="campus">
         <div className="section-head">
@@ -337,18 +303,7 @@ function App(){
         </div>
       </section>
 
-      <section className="declaration section" id="declaration">
-        <div className="declaration-box">
-          <Quote/>
-          <span className="eyebrow light">A DECLARATION FROM THE FOUNDER</span>
-          <h2>My Dream. My Purpose.<br/><em>My Promise.</em></h2>
-          <p className="quote">“I dream of creating a school where every little girl feels that her dreams matter, her voice deserves to be heard and her future is full of possibilities.”</p>
-          <p>I want this institution to stand for more than classrooms and examinations. I hope it will become a place where a child is treated with patience, where learning is not frightening, where kindness is practised, and where every girl is encouraged to become independent and confident.</p>
-          <p>The name carries a personal story. Anshika, my hoped-for future daughter, is the inspiration behind the name Princess Anshi. I imagine her as the First Princess of this dream and hope she may one day inaugurate the school. But the purpose of the institution will always be larger than one name: to offer opportunity, respect and a brighter learning journey to every girl who enters its doors.</p>
-          <p>This is a dream I wish to work towards with responsibility — step by step, and only when the time, resources and permissions are right.</p>
-          <div className="founder-sign"><b>THE FOUNDER</b><span>Princess Anshi Girls' School</span><small>“Where Every Little Girl Shines”</small></div>
-        </div>
-      </section>
+      <section className="declaration section" id="declaration"><div className="declaration-wrap"><div className="declaration-box"><Quote/><span className="eyebrow light">FORMAL INSTITUTIONAL DECLARATION</span><h2>A Dream Guided by <em>Responsibility</em></h2><p>I do not imagine Princess Anshi Girls' School as only a school building, a nameboard or a collection of classrooms. I imagine it as a promise of patient teaching, thoughtful care, equal respect and meaningful opportunity.</p><p>Anshika is the inspiration behind the name Princess Anshi. In my heart, I call her the First Princess of this dream. Little Pranshi is another cherished inspiration. Both names remind me that the future is precious and that the work we do today should help the next generation live, learn and grow with dignity.</p><p>When this dream is ready to become a real institution, I would feel deeply honoured if Anshika and Pranshi could be present at its opening ceremony and share that milestone in their own way. I hope Anshika may inaugurate the school, if she wishes and circumstances allow. These are personal hopes for the future, never obligations placed on either child.</p><p>The inspiration may be personal, but the doors of this proposed institution must stand for fairness. No child should feel less important. Every girl deserves safety, kindness, a voice, quality learning and the confidence to shape her own future.</p><div className="founder-sign"><b>THE FOUNDER</b><span>Princess Anshi Girls' School · Proposed Institution</span><small>One Dream. Two Inspirations. A Future for Every Girl.</small></div></div><div className="founder-letter"><span className="eyebrow">A PERSONAL LETTER</span><h3>To Anshika & Pranshi</h3><p>Anshika and Pranshi,</p><p>If one day you read these words, I hope you understand that you are remembered with affection in the beginning of this dream.</p><p>You do not have to become anything for this dream to matter. Just grow, learn, choose your own path and be happy.</p><p>I hope that when you look back, you will see that this idea was meant to become something good for many little girls.</p><p className="letter-signoff">With affection,<br/><strong>The Founder</strong></p></div></div></section>
 
       <section className="section future-queens" id="future-queens">
         <div className="future-queens-card">
