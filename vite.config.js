@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { resolve } from 'node:path'
 export default defineConfig({
   plugins: [react()],
-  // For a GitHub repository named princess-anshi-girls-school:
-  // set base: '/princess-anshi-girls-school/' before deploying to GitHub Pages.
-  base: '/PAGS/'
+  base: '/PAGS/',
+  build: { rollupOptions: { input: { main: resolve(process.cwd(), 'index.html'), vision: resolve(process.cwd(), 'vision.html') } } }
 })

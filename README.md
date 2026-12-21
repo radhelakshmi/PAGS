@@ -47,3 +47,12 @@ The homepage visitor counter uses the existing Supabase project's `pags_record_v
 `sessionStorage`; this is a session-based visit estimate, not a verified count of unique people.
 Only the Supabase publishable key is used in the browser. Never place a `service_role` or secret
 key in this public repository.
+
+
+## Premium Edition additions
+- Full-width horizontal hero poster with school name and introduction beneath it.
+- Queen Pri-Anshi Education Society profile and proposed parent-organisation relationship.
+- Seven proposed leadership cards with names and designations.
+- Founder declaration and personal message displayed vertically, not side-by-side.
+- Dedicated `vision.html` Vision 2040 page with vision, mission, eight pillars, educational philosophy and roadmap.
+- All organisation and leadership details are labelled as proposed; no registration or legal appointment is claimed.
