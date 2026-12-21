@@ -15,13 +15,14 @@ const moreNav = [['The Society','#society'], ['Leadership','#leadership'], ['Our
 const visionPage = `${import.meta.env.BASE_URL}vision.html`
 
 const societyMembers = [
-  ['Lakshmi Gupta','President','Crown'],
-  ['Priya Gupta','General Secretary','BookOpen'],
-  ['Pranshi','Chairperson','Star'],
-  ['Anshika Gupta','Vice President','GraduationCap'],
-  ['Aarushi','Treasurer','Wallet'],
-  ['Devika','Joint Secretary','Users'],
-  ['Shreya','Executive Member','Award']
+  { name:'Lakshmi Gupta', role:'President', emblem:'Crown', focus:'Institutional Leadership • Strategic Guidance', description:'Provides overall leadership, helps guide organisational direction and supports the society’s educational objectives and responsible governance.' },
+  { name:'Anshika Gupta', role:'Vice President', emblem:'GraduationCap', focus:'Planning • Institutional Development', description:'Supports long-term planning, educational development and the thoughtful implementation of the society’s proposed vision.' },
+  { name:'Priya Gupta', role:'General Secretary', emblem:'BookOpen', focus:'Administration • Coordination • Records', description:'Coordinates administrative work, meeting arrangements, official documentation and communication, subject to the society’s governing rules.' },
+  { name:'Pranshi', role:'Chairperson', emblem:'Star', focus:'Vision • Educational Inspiration', description:'Symbolises the institution’s commitment to a hopeful future for girls. Any formal appointment would depend on legal eligibility, guardian consent and the final governing documents.' },
+  { name:'Aarushi', role:'Treasurer', emblem:'Wallet', focus:'Financial Records • Accountability', description:'The proposed role supports budgeting, financial record-keeping, expenditure monitoring and transparent reporting in accordance with applicable requirements.' },
+  { name:'Devika', role:'Joint Secretary', emblem:'Users', focus:'Documentation • Administrative Support', description:'Assists with records, meeting coordination, organisational communication and the day-to-day administrative work assigned under the governing rules.' },
+  { name:'Shreya', role:'Executive Member', emblem:'Award', focus:'Educational Initiatives • Student Activities', description:'Contributes ideas and supports educational programmes, student activities and initiatives that encourage learning, confidence and participation.' },
+  { name:'Pragya', role:'Executive Member', emblem:'Lightbulb', focus:'Creative Programmes • Student Engagement', description:'Contributes ideas and supports creative learning programmes, educational activities and opportunities for students to explore their interests.' }
 ]
 const nav = [...primaryNav, ...moreNav]
 
@@ -231,8 +232,9 @@ function App(){
 
       <section className="section leadership-section" id="leadership">
         <div className="section-head"><span className="eyebrow">PEOPLE & RESPONSIBILITIES</span><h2>Proposed Leadership <em>& Governance</em></h2><p>A preliminary vision of the roles that may support the society's administration and educational purpose, subject to legal formation and each person's informed consent.</p></div>
-        <div className="leadership-grid">{societyMembers.map(([name,role,emblem],index)=>{const Icon=({Crown,BookOpen,Star,GraduationCap,Wallet,Users,Award})[emblem];return <article className={`leader-card leader-card-${index+1}`} key={name}><span className="leader-index">0{index+1}</span><span className="leader-icon"><Icon size={25}/></span><h3>{name}</h3><p>{role}</p><span className="leader-rule"/></article>})}</div>
-        <p className="disclaimer">Proposed leadership presentation only. It does not establish legal appointments or membership. Formal office-bearer eligibility, age requirements, guardian consent and governing documents must be checked before registration.</p>
+        <div className="leadership-register-note">Eight proposed members · Distinct responsibilities · One educational purpose</div>
+        <div className="leadership-grid">{societyMembers.map(({name,role,emblem,focus,description},index)=>{const Icon=({Crown,BookOpen,Star,GraduationCap,Wallet,Users,Award,Lightbulb})[emblem];return <article className={`leader-card leader-card-${index+1}`} key={name}><span className="leader-index">{String(index+1).padStart(2,'0')}</span><span className="leader-icon"><Icon size={24}/></span><h3>{name}</h3><p className="leader-role">{role}</p><span className="leader-divider"/><h4>{focus}</h4><p className="leader-description">{description}</p><span className="leader-rule"/></article>})}</div>
+        <p className="disclaimer">This is a proposed leadership concept, not a record of legally appointed office-bearers. Membership, formal roles, eligibility, age requirements, guardian consent and governing documents must be verified before registration. Role descriptions are illustrative and subject to the society’s final rules.</p>
       </section>
 
       <section className="inspirations-section" id="anshi"><div className="section-head"><span className="eyebrow">THE PERSONAL INSPIRATIONS</span><h2>TWO LITTLE NAMES. <em>ONE MEANINGFUL DREAM.</em></h2><p>Some inspirations are deeply personal. They remind us why a dream matters — and whom it should ultimately serve.</p></div><div className="inspiration-grid"><article className="inspiration-card anshika-card"><span className="inspiration-kicker">THE FIRST PRINCESS</span><h3>ANSHIKA <em>THE FIRST PRINCESS</em></h3><p>Anshika is the personal inspiration behind the name Princess Anshi. In the founder's heart, she represents the beginning of this dream — a reminder of the future he hopes to build with love, responsibility and purpose.</p><p>He imagines the day when she may stand at the beginning of this journey and, if life and circumstances allow, be part of the school's opening ceremony.</p></article><article className="inspiration-card pranshi-card"><span className="inspiration-kicker">ANOTHER CHERISHED INSPIRATION</span><h3>PRANSHI <em>ANOTHER LITTLE INSPIRATION</em></h3><p>Little Pranshi is another cherished inspiration in this journey. Though she is very young today, the founder hopes that, as she grows, she will understand the meaning of this beginning and feel that she has a place in its story.</p><p>He would be happy to welcome her presence at future milestones, including the opening celebration, if the time is right and she wishes to be part of it.</p></article></div><p className="inspiration-closing">Their names are part of the inspiration. The opportunity, respect and care this school hopes to offer will belong equally to every child.</p></section>
