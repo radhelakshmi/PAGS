@@ -316,3 +316,10 @@ html{scroll-padding-top:88px}
 @media(max-width:900px){.vision-pillars-grid{grid-template-columns:repeat(2,1fr)}.vision-roadmap-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.vision-hero{padding:58px 18px}.vision-content-section,.vision-roadmap{padding:55px 17px}.vision-statement-grid,.philosophy-grid{grid-template-columns:1fr}.vision-pillars-grid{grid-template-columns:1fr 1fr;gap:9px}.vision-pillar{min-height:205px;padding:19px 14px}.vision-pillar h3{font-size:16px}.vision-pillar p{font-size:10px}.vision-roadmap-grid{grid-template-columns:1fr}.vision-legal-note{margin:0 16px 35px}}
 @media(max-width:360px){.vision-pillars-grid{grid-template-columns:1fr}}
+
+
+/* DESKTOP HERO POSTER WIDTH FIX — remove height cap that was shrinking the image */
+@media (min-width: 601px) {
+  .hero-poster-shell { width: 100%; max-width: 1580px; }
+  .hero-poster-full { width: 100%; max-width: none; height: auto; max-height: none; object-fit: contain; }
+}
